@@ -165,13 +165,11 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Form validation and submission
         document.getElementById('mahasiswaForm').addEventListener('submit', function(event) {
             event.preventDefault();
             event.stopPropagation();
 
             if (this.checkValidity()) {
-                // Get form data
                 const formData = new FormData(this);
                 const data = {};
                 
@@ -179,29 +177,22 @@
                     data[key] = value;
                 }
 
-                // Get jenis kelamin if selected
                 const jenisKelamin = document.querySelector('input[name="jenisKelamin"]:checked');
                 if (jenisKelamin) {
                     data.jenisKelamin = jenisKelamin.value;
                 }
-                
-                // Since this is a static website, we can't save the data permanently.
-                // We'll just show the success modal.
                 displaySavedData(data);
                 
-                // Show success modal
+        
                 const modal = new bootstrap.Modal(document.getElementById('successModal'));
                 modal.show();
-                
-                // Reset form
+            
                 this.reset();
                 this.classList.remove('was-validated');
                 
             } else {
-                // Show validation feedback
                 this.classList.add('was-validated');
                 
-                // Focus on first invalid field
                 const firstInvalid = this.querySelector('.form-control:invalid, .form-select:invalid');
                 if (firstInvalid) {
                     firstInvalid.focus();
@@ -237,17 +228,16 @@
             });
         }
 
-        // NIM validation (only numbers)
+        // Cek NIM
         document.getElementById('nim').addEventListener('input', function() {
             this.value = this.value.replace(/[^0-9]/g, '');
         });
 
-        // Phone number validation (only numbers and +)
+        // Cek No.Telepon
         document.getElementById('telepon').addEventListener('input', function() {
             this.value = this.value.replace(/[^0-9+]/g, '');
         });
 
-        // Real-time validation feedback
         const inputs = document.querySelectorAll('.form-control, .form-select');
         inputs.forEach(input => {
             input.addEventListener('blur', function() {
