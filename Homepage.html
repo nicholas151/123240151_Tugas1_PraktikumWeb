@@ -167,7 +167,7 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Search functionality
+        // fungsi cari
         document.getElementById('searchInput').addEventListener('input', function() {
             const searchTerm = this.value.toLowerCase();
             const rows = document.querySelectorAll('#mahasiswaTable tr');
@@ -178,7 +178,7 @@
             });
         });
 
-        // Delete confirmation
+        // konfirm hapus
         let studentToDelete = '';
         let rowToDelete = null;
         
@@ -195,11 +195,11 @@
                 rowToDelete.remove();
                 updateRowNumbers();
                 
-                // Close modal
+                // Tutup Notif
                 const modal = bootstrap.Modal.getInstance(document.getElementById('deleteModal'));
                 modal.hide();
                 
-                // Show success message
+                // Notif hapus berhasil
                 showAlert('Data mahasiswa berhasil dihapus!', 'success');
             }
         }
